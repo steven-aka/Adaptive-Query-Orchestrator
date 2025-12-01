@@ -1,0 +1,11 @@
+fastapi==0.104.1
+paho-mqtt==1.6.1
+uvicorn==0.24.0.post1
+gunicorn==21.2.0
+httpx
+apache-iotdb
+sqlglot
+aiohttp
+aiokafka
+requests
+prometheus-client==0.19.0

@@ -1,0 +1,884 @@
+name: iotdb-ml-scheduler
+
+networks:
+  cloud-network:
+    driver: bridge
+  edge-network:
+    driver: bridge
+
+volumes:
+  cloud-data:
+  edge1-data:
+  edge2-data:
+  edge3-data:
+  edge4-data:
+  edge5-data:
+  edge6-data:
+  edge7-data:
+  edge8-data:
+  edge9-data:
+  edge10-data:
+  kafka-data:
+  zookeeper-data:
+  prometheus-data:
+  grafana-data:
+
+services:
+  iotdb-cloud:
+    image: apache/iotdb:1.3.2-standalone
+    container_name: iotdb-cloud
+    hostname: iotdb-cloud
+    networks:
+      - cloud-network
+    ports:
+      - "6667:6667"
+      - "18080:18080"
+      - "10730:10730"
+    environment:
+      - DN_RPC_ADDRESS=iotdb-cloud
+      - REST_SERVICE_ENABLE=true
+    volumes:
+      - cloud-data:/iotdb/data
+      - ./logs/cloud:/iotdb/logs
+      - ./import-files:/import
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "/iotdb/sbin/health_check.sh", "-ips", "127.0.0.1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 120s
+
+
+  iotdb-edge-1:
+    build:
+      context: .
+      dockerfile: Dockerfile.edge-tools
+    container_name: iotdb-edge-1
+    hostname: iotdb-edge-1
+    networks:
+      - edge-network
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    environment:
+      - DN_RPC_ADDRESS=iotdb-edge-1
+      - REST_SERVICE_ENABLE=true
+    volumes:
+      - edge1-data:/iotdb/data
+      - ./logs/edge1:/iotdb/logs
+      - ./import-files:/import
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 4G
+          cpus: '1.0'
+    healthcheck:
+      test: ["CMD", "/iotdb/sbin/health_check.sh", "-ips", "127.0.0.1"]
+      interval: 15s
+      timeout: 5s
+      retries: 20
+      start_period: 180s
+
+  iotdb-edge-2:
+    build:
+      context: .
+      dockerfile: Dockerfile.edge-tools
+    container_name: iotdb-edge-2
+    hostname: iotdb-edge-2
+    networks:
+      - edge-network
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    environment:
+      - DN_RPC_ADDRESS=iotdb-edge-2
+      - REST_SERVICE_ENABLE=true
+    volumes:
+      - edge2-data:/iotdb/data
+      - ./logs/edge2:/iotdb/logs
+      - ./import-files:/import
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 4G
+          cpus: '1.0'
+    healthcheck:
+      test: ["CMD", "/iotdb/sbin/health_check.sh", "-ips", "127.0.0.1"]
+      interval: 15s
+      timeout: 5s
+      retries: 20
+      start_period: 180s
+
+  iotdb-edge-3:
+    image: apache/iotdb:1.3.2-standalone
+    container_name: iotdb-edge-3
+    hostname: iotdb-edge-3
+    networks:
+      - edge-network
+    environment:
+      - DN_RPC_ADDRESS=iotdb-edge-3
+      - REST_SERVICE_ENABLE=true
+    volumes:
+      - edge3-data:/iotdb/data
+      - ./logs/edge3:/iotdb/logs
+      - ./import-files:/import
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 4G
+          cpus: '1.0'
+    healthcheck:
+      test: ["CMD", "/iotdb/sbin/health_check.sh", "-ips", "127.0.0.1"]
+      interval: 15s
+      timeout: 5s
+      retries: 20
+      start_period: 180s
+
+  iotdb-edge-4:
+    image: apache/iotdb:1.3.2-standalone
+    container_name: iotdb-edge-4
+    hostname: iotdb-edge-4
+    networks:
+      - edge-network
+    environment:
+      - DN_RPC_ADDRESS=iotdb-edge-4
+    volumes:
+      - edge4-data:/iotdb/data
+      - ./logs/edge4:/iotdb/logs
+      - ./import-files:/import
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 4G
+          cpus: '1.0'
+    healthcheck:
+      test: ["CMD", "/iotdb/sbin/health_check.sh", "-ips", "127.0.0.1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
+
+  iotdb-edge-5:
+    image: apache/iotdb:1.3.2-standalone
+    container_name: iotdb-edge-5
+    hostname: iotdb-edge-5
+    networks:
+      - edge-network
+    environment:
+      - DN_RPC_ADDRESS=iotdb-edge-5
+    volumes:
+      - edge5-data:/iotdb/data
+      - ./logs/edge5:/iotdb/logs
+      - ./import-files:/import
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 4G
+          cpus: '1.0'
+    healthcheck:
+      test: ["CMD", "/iotdb/sbin/health_check.sh", "-ips", "127.0.0.1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
+
+  iotdb-edge-6:
+    image: apache/iotdb:1.3.2-standalone
+    container_name: iotdb-edge-6
+    hostname: iotdb-edge-6
+    networks:
+      - edge-network
+    environment:
+      - DN_RPC_ADDRESS=iotdb-edge-6
+    volumes:
+      - edge6-data:/iotdb/data
+      - ./logs/edge6:/iotdb/logs
+      - ./import-files:/import
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 4G
+          cpus: '1.0'
+    healthcheck:
+      test: ["CMD", "/iotdb/sbin/health_check.sh", "-ips", "127.0.0.1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
+
+  iotdb-edge-7:
+    image: apache/iotdb:1.3.2-standalone
+    container_name: iotdb-edge-7
+    hostname: iotdb-edge-7
+    networks:
+      - edge-network
+    environment:
+      - DN_RPC_ADDRESS=iotdb-edge-7
+    volumes:
+      - edge7-data:/iotdb/data
+      - ./logs/edge7:/iotdb/logs
+      - ./import-files:/import
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 4G
+          cpus: '1.0'
+    healthcheck:
+      test: ["CMD", "/iotdb/sbin/health_check.sh", "-ips", "127.0.0.1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
+
+  iotdb-edge-8:
+    image: apache/iotdb:1.3.2-standalone
+    container_name: iotdb-edge-8
+    hostname: iotdb-edge-8
+    networks:
+      - edge-network
+    environment:
+      - DN_RPC_ADDRESS=iotdb-edge-8
+    volumes:
+      - edge8-data:/iotdb/data
+      - ./logs/edge8:/iotdb/logs
+      - ./import-files:/import
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 4G
+          cpus: '1.0'
+    healthcheck:
+      test: ["CMD", "/iotdb/sbin/health_check.sh", "-ips", "127.0.0.1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
+
+  iotdb-edge-9:
+    image: apache/iotdb:1.3.2-standalone
+    container_name: iotdb-edge-9
+    hostname: iotdb-edge-9
+    networks:
+      - edge-network
+    environment:
+      - DN_RPC_ADDRESS=iotdb-edge-9
+    volumes:
+      - edge9-data:/iotdb/data
+      - ./logs/edge9:/iotdb/logs
+      - ./import-files:/import
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 4G
+          cpus: '1.0'
+    healthcheck:
+      test: ["CMD", "/iotdb/sbin/health_check.sh", "-ips", "127.0.0.1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
+
+  iotdb-edge-10:
+    image: apache/iotdb:1.3.2-standalone
+    container_name: iotdb-edge-10
+    hostname: iotdb-edge-10
+    networks:
+      - edge-network
+    environment:
+      - DN_RPC_ADDRESS=iotdb-edge-10
+    volumes:
+      - edge10-data:/iotdb/data
+      - ./logs/edge10:/iotdb/logs
+      - ./import-files:/import
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 4G
+          cpus: '1.0'
+    healthcheck:
+      test: ["CMD", "/iotdb/sbin/health_check.sh", "-ips", "127.0.0.1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
+
+  orchestrator:
+    build:
+      context: ./orchestrator
+      dockerfile: Dockerfile
+    container_name: orchestrator
+    hostname: orchestrator
+    networks:
+      - cloud-network
+      - edge-network
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./orchestrator/app:/app/app
+    command: ["gunicorn", "app.main:app", "-k", "uvicorn.workers.UvicornWorker", "-w", "6", "-b", "0.0.0.0:8000", "--timeout", "60", "--keep-alive", "5"]
+    environment:
+      - ML_SERVICE_URL=http://ml-service:8000
+      - ML_TIMEOUT_MS=800
+      - CONF_THRESHOLD=0.05
+      - EDGE_PREF_DELTA=0.10
+      - EDGE_BIAS=true
+      - CB_OPEN_SECS=20
+      - CANARY_PERCENT=10
+      - CANARY_MODEL_VERSION=canary
+      - BASELINE_MODEL_VERSION=default
+      - ORCH_DISABLE_KAFKA=1
+      - ORCH_LAZY_EDGE_CONNECT=1
+      - EXPLORATION_RATE=0
+      - ORCHESTRATOR_LOG_VERBOSE=true
+      - RESULT_READ_LIMIT=20
+      - EDGE_BIAS_MARGIN=0.01
+      - ML_HTTP_TIMEOUT_S=3
+      - FAST_PATH_SIMPLE_AGG=1
+      - DECISION_CACHE_TTL_S=10
+      - DECISION_CACHE_MAX=4096
+      - SCHEDULER_OVERHEAD_MS=50
+      - TAIL_WEIGHT_P95=0.6
+      - TAIL_WEIGHT_P50=0.4
+      - SLO_BASELINE=cloud
+      - SLO_MARGIN_MS=50
+      - PRE_ML_SLO_ENABLE=1
+      - PRE_ML_SLO_MARGIN_MS=20
+      - PRE_ML_FORCE_CLOUD_P50_MS=30
+      - PRE_ML_WARMUP_REQUESTS=20
+      - DISABLE_HYBRID=1
+      - ML_TIMEOUT_MS=180
+      - ORCHESTRATOR_LOG_VERBOSE=false
+      - DECISION_BUDGET_MS=0
+      - BASELINE_FALLBACK_STRATEGY=ga
+      - KAFKA_LOGGING_ENABLED=0
+      - IOTDB_CLOUD_JDBC=jdbc:iotdb://iotdb-cloud:6667/
+      - EDGE_NODE_LIST=edge1,edge2,edge3,edge4,edge5,edge6,edge7,edge8,edge9,edge10
+      - EDGE_NODE_1_URL=http://edge-agent-1:8080
+      - EDGE_NODE_2_URL=http://edge-agent-2:8080
+      - EDGE_NODE_3_URL=http://edge-agent-3:8080
+      - EDGE_NODE_4_URL=http://edge-agent-4:8080
+      - EDGE_NODE_5_URL=http://edge-agent-5:8080
+      - EDGE_NODE_6_URL=http://edge-agent-6:8080
+      - EDGE_NODE_7_URL=http://edge-agent-7:8080
+      - EDGE_NODE_8_URL=http://edge-agent-8:8080
+      - EDGE_NODE_9_URL=http://edge-agent-9:8080
+      - EDGE_NODE_10_URL=http://edge-agent-10:8080
+      - KAFKA_BOOTSTRAP_SERVERS=kafka:9092
+      - IOTDB_CLOUD_HOST=iotdb-cloud
+      - IOTDB_CLOUD_PORT=6667
+      - IOTDB_USER=root
+      - IOTDB_PASSWORD=root
+    depends_on:
+      iotdb-cloud:
+        condition: service_healthy
+      ml-service:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://localhost:8000/ready').getcode()==200 else 1)\""]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 120s
+    restart: unless-stopped
+
+  ml-service:
+    build:
+      context: ./ml-service
+      dockerfile: Dockerfile
+    container_name: ml-service
+    hostname: ml-service
+    networks:
+      - cloud-network
+    environment:
+      - IOTDB_HOST=iotdb-cloud
+      - IOTDB_PORT=6667
+      - TC_HOST=localhost
+      - ONLINE_TRAIN_ENABLED=0
+      - OPTUNA_TRIALS=10
+      - EARLY_STOPPING_ROUNDS=40
+      - INCREMENTAL_ENABLE=1
+      - CV_FOLDS=2
+      - PERF_LOG_DAYS=5
+      - MAX_LOG_EXAMPLES=8000
+      - INCREMENTAL_MAX_ROUNDS=250
+      - TUNE_SUBSAMPLE=2000
+      - N_ESTIMATORS_MIN=200
+      - N_ESTIMATORS_MAX=800
+      - LGBM_N_JOBS=-1
+      - PRUNER_STARTUP_TRIALS=2
+      - PRUNER_WARMUP_STEPS=1
+      - OPTUNA_TIMEOUT_S=300
+      - EDGE_CALIBRATOR_TTL_DAYS=7
+      - CLOUD_API_FEE_FIXED=0.08
+      - CLOUD_API_FEE_PER_MB=0.02
+      - WEIGHT_LATENCY=0.55
+      - WEIGHT_COST=0.35
+      - WEIGHT_ENERGY=0.10
+    volumes:
+      - ./ml-service:/app
+      - ./models:/app/models
+    ports:
+      - "8001:8000"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:8000/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 120s
+    depends_on:
+      iotdb-cloud:
+        condition: service_healthy
+
+  ml-trainer:
+    build:
+      context: ./ml-service
+      dockerfile: Dockerfile
+    container_name: ml-trainer
+    hostname: ml-trainer
+    networks:
+      - cloud-network
+    command: ["python", "train_model.py"]
+    environment:
+      - IOTDB_HOST=iotdb-cloud
+      - IOTDB_PORT=6667
+      - IOTDB_USER=root
+      - IOTDB_PASSWORD=root
+      - OPTUNA_TRIALS=10
+      - EARLY_STOPPING_ROUNDS=40
+      - MAX_LOG_EXAMPLES=8000
+      - INCREMENTAL_ENABLE=1
+      - CV_FOLDS=2
+      - PERF_LOG_DAYS=5
+      - INCREMENTAL_MAX_ROUNDS=250
+      - TUNE_SUBSAMPLE=2000
+      - N_ESTIMATORS_MIN=200
+      - N_ESTIMATORS_MAX=800
+      - LGBM_N_JOBS=-1
+      - PRUNER_STARTUP_TRIALS=2
+      - PRUNER_WARMUP_STEPS=1
+      - OPTUNA_TIMEOUT_S=300
+    volumes:
+      - ./ml-service:/app
+      - ./models:/app/models
+    depends_on:
+      iotdb-cloud:
+        condition: service_healthy
+    restart: "no"
+    profiles:
+      - trainer
+
+  edge-agent-1:
+    build:
+      context: ./edge-agent
+      dockerfile: Dockerfile
+    container_name: edge-agent-1
+    hostname: edge-agent-1
+    ports:
+      - "8080:8080"
+    networks:
+      - edge-network
+    environment:
+      - IOTDB_EDGE_HOST=iotdb-edge-1
+      - IOTDB_EDGE_PORT=6667
+      - IOTDB_EDGE_USER=root
+      - IOTDB_EDGE_PASSWORD=root
+      - ORCHESTRATOR_URL=http://orchestrator:8000
+      - NODE_ID=edge-1
+      - EDGE_BW_MBPS=1000
+      - EDGE_MODEL_CACHE_DIR=/cache/models
+      - EDGE_MODEL_TTL_DAYS=7
+    depends_on:
+      - iotdb-edge-1
+      - orchestrator
+    restart: unless-stopped
+    volumes:
+      - ./models:/cache/models:ro
+
+  edge-agent-2:
+    build:
+      context: ./edge-agent
+      dockerfile: Dockerfile
+    container_name: edge-agent-2
+    hostname: edge-agent-2
+    ports:
+      - "8081:8080"
+    networks:
+      - edge-network
+    environment:
+      - IOTDB_EDGE_HOST=iotdb-edge-2
+      - IOTDB_EDGE_PORT=6667
+      - IOTDB_EDGE_USER=root
+      - IOTDB_EDGE_PASSWORD=root
+      - ORCHESTRATOR_URL=http://orchestrator:8000
+      - NODE_ID=edge-2
+      - EDGE_BW_MBPS=1000
+      - EDGE_MODEL_CACHE_DIR=/cache/models
+      - EDGE_MODEL_TTL_DAYS=7
+    depends_on:
+      - iotdb-edge-2
+      - orchestrator
+    restart: unless-stopped
+    volumes:
+      - ./models:/cache/models:ro
+
+  edge-agent-3:
+    build:
+      context: ./edge-agent
+      dockerfile: Dockerfile
+    container_name: edge-agent-3
+    hostname: edge-agent-3
+    ports:
+      - "8082:8080"
+    networks:
+      - edge-network
+    environment:
+      - IOTDB_EDGE_HOST=iotdb-edge-3
+      - IOTDB_EDGE_PORT=6667
+      - IOTDB_EDGE_USER=root
+      - IOTDB_EDGE_PASSWORD=root
+      - ORCHESTRATOR_URL=http://orchestrator:8000
+      - NODE_ID=edge-3
+      - EDGE_BW_MBPS=1000
+      - EDGE_MODEL_CACHE_DIR=/cache/models
+      - EDGE_MODEL_TTL_DAYS=7
+    depends_on:
+      - iotdb-edge-3
+      - orchestrator
+    restart: unless-stopped
+    volumes:
+      - ./models:/cache/models:ro
+
+  edge-agent-4:
+    build:
+      context: ./edge-agent
+      dockerfile: Dockerfile
+    container_name: edge-agent-4
+    hostname: edge-agent-4
+    ports:
+      - "8083:8080"
+    networks:
+      - edge-network
+    environment:
+      - IOTDB_EDGE_HOST=iotdb-edge-4
+      - IOTDB_EDGE_PORT=6667
+      - IOTDB_EDGE_USER=root
+      - IOTDB_EDGE_PASSWORD=root
+      - ORCHESTRATOR_URL=http://orchestrator:8000
+      - NODE_ID=edge-4
+      - EDGE_BW_MBPS=1000
+      - EDGE_MODEL_CACHE_DIR=/cache/models
+      - EDGE_MODEL_TTL_DAYS=7
+    depends_on:
+      - iotdb-edge-4
+      - orchestrator
+    restart: unless-stopped
+    volumes:
+      - ./models:/cache/models:ro
+
+  edge-agent-5:
+    build:
+      context: ./edge-agent
+      dockerfile: Dockerfile
+    container_name: edge-agent-5
+    hostname: edge-agent-5
+    ports:
+      - "8084:8080"
+    networks:
+      - edge-network
+    environment:
+      - IOTDB_EDGE_HOST=iotdb-edge-5
+      - IOTDB_EDGE_PORT=6667
+      - IOTDB_EDGE_USER=root
+      - IOTDB_EDGE_PASSWORD=root
+      - ORCHESTRATOR_URL=http://orchestrator:8000
+      - NODE_ID=edge-5
+      - EDGE_BW_MBPS=1000
+      - EDGE_MODEL_CACHE_DIR=/cache/models
+      - EDGE_MODEL_TTL_DAYS=7
+    depends_on:
+      - iotdb-edge-5
+      - orchestrator
+    restart: unless-stopped
+    volumes:
+      - ./models:/cache/models:ro
+
+  edge-agent-6:
+    build:
+      context: ./edge-agent
+      dockerfile: Dockerfile
+    container_name: edge-agent-6
+    hostname: edge-agent-6
+    ports:
+      - "8085:8080"
+    networks:
+      - edge-network
+    environment:
+      - IOTDB_EDGE_HOST=iotdb-edge-6
+      - IOTDB_EDGE_PORT=6667
+      - IOTDB_EDGE_USER=root
+      - IOTDB_EDGE_PASSWORD=root
+      - ORCHESTRATOR_URL=http://orchestrator:8000
+      - NODE_ID=edge-6
+      - EDGE_BW_MBPS=1000
+      - EDGE_MODEL_CACHE_DIR=/cache/models
+      - EDGE_MODEL_TTL_DAYS=7
+    depends_on:
+      - iotdb-edge-6
+      - orchestrator
+    restart: unless-stopped
+    volumes:
+      - ./models:/cache/models:ro
+
+  edge-agent-7:
+    build:
+      context: ./edge-agent
+      dockerfile: Dockerfile
+    container_name: edge-agent-7
+    hostname: edge-agent-7
+    ports:
+      - "8086:8080"
+    networks:
+      - edge-network
+    environment:
+      - IOTDB_EDGE_HOST=iotdb-edge-7
+      - IOTDB_EDGE_PORT=6667
+      - IOTDB_EDGE_USER=root
+      - IOTDB_EDGE_PASSWORD=root
+      - ORCHESTRATOR_URL=http://orchestrator:8000
+      - NODE_ID=edge-7
+      - EDGE_BW_MBPS=1000
+      - EDGE_MODEL_CACHE_DIR=/cache/models
+      - EDGE_MODEL_TTL_DAYS=7
+    depends_on:
+      - iotdb-edge-7
+      - orchestrator
+    restart: unless-stopped
+    volumes:
+      - ./models:/cache/models:ro
+
+  edge-agent-8:
+    build:
+      context: ./edge-agent
+      dockerfile: Dockerfile
+    container_name: edge-agent-8
+    hostname: edge-agent-8
+    ports:
+      - "8087:8080"
+    networks:
+      - edge-network
+    environment:
+      - IOTDB_EDGE_HOST=iotdb-edge-8
+      - IOTDB_EDGE_PORT=6667
+      - IOTDB_EDGE_USER=root
+      - IOTDB_EDGE_PASSWORD=root
+      - ORCHESTRATOR_URL=http://orchestrator:8000
+      - NODE_ID=edge-8
+      - EDGE_BW_MBPS=1000
+      - EDGE_MODEL_CACHE_DIR=/cache/models
+      - EDGE_MODEL_TTL_DAYS=7
+    depends_on:
+      - iotdb-edge-8
+      - orchestrator
+    restart: unless-stopped
+    volumes:
+      - ./models:/cache/models:ro
+
+  edge-agent-9:
+    build:
+      context: ./edge-agent
+      dockerfile: Dockerfile
+    container_name: edge-agent-9
+    hostname: edge-agent-9
+    ports:
+      - "8088:8080"
+    networks:
+      - edge-network
+    environment:
+      - IOTDB_EDGE_HOST=iotdb-edge-9
+      - IOTDB_EDGE_PORT=6667
+      - IOTDB_EDGE_USER=root
+      - IOTDB_EDGE_PASSWORD=root
+      - ORCHESTRATOR_URL=http://orchestrator:8000
+      - NODE_ID=edge-9
+      - EDGE_BW_MBPS=1000
+      - EDGE_MODEL_CACHE_DIR=/cache/models
+      - EDGE_MODEL_TTL_DAYS=7
+    depends_on:
+      - iotdb-edge-9
+      - orchestrator
+    restart: unless-stopped
+    volumes:
+      - ./models:/cache/models:ro
+
+  edge-agent-10:
+    build:
+      context: ./edge-agent
+      dockerfile: Dockerfile
+    container_name: edge-agent-10
+    hostname: edge-agent-10
+    ports:
+      - "8089:8080"
+    networks:
+      - edge-network
+    environment:
+      - IOTDB_EDGE_HOST=iotdb-edge-10
+      - IOTDB_EDGE_PORT=6667
+      - IOTDB_EDGE_USER=root
+      - IOTDB_EDGE_PASSWORD=root
+      - ORCHESTRATOR_URL=http://orchestrator:8000
+      - NODE_ID=edge-10
+      - EDGE_BW_MBPS=1000
+      - EDGE_MODEL_CACHE_DIR=/cache/models
+      - EDGE_MODEL_TTL_DAYS=7
+    depends_on:
+      - iotdb-edge-10
+      - orchestrator
+    restart: unless-stopped
+    volumes:
+      - ./models:/cache/models:ro
+
+
+
+  zookeeper:
+    image: confluentinc/cp-zookeeper:7.3.0
+    networks:
+      - cloud-network
+    environment:
+      ZOOKEEPER_CLIENT_PORT: 2181
+      ZOOKEEPER_TICK_TIME: 2000
+      ZOOKEEPER_DATA_DIR: /var/lib/zookeeper/data
+      ZOOKEEPER_DATA_LOG_DIR: /var/lib/zookeeper/log
+    volumes:
+      - zookeeper-data:/var/lib/zookeeper/data
+
+    healthcheck:
+      test: ["CMD-SHELL", "echo stat | nc localhost 2181"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  kafka:
+    image: confluentinc/cp-kafka:7.3.0
+    networks:
+      - cloud-network
+    depends_on:
+      zookeeper:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "kafka-topics --bootstrap-server localhost:9092 --list"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    environment:
+      KAFKA_BROKER_ID: 1
+      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+    volumes:
+      - kafka-data:/var/lib/kafka/data
+    ports:
+      - "9092:9092"
+
+  prometheus:
+    image: prom/prometheus:latest
+    networks:
+      - cloud-network
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./config/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml
+      - prometheus-data:/prometheus
+    command: --config.file=/etc/prometheus/prometheus.yml --web.enable-lifecycle --log.level=info
+
+
+
+ 
+
+  grafana:
+    image: grafana/grafana:latest
+    networks:
+      - cloud-network
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+      - GF_USERS_ALLOW_SIGN_UP=false
+    volumes:
+      - grafana-data:/var/lib/grafana
+      - ./config/grafana/provisioning:/etc/grafana/provisioning
+    depends_on:
+      - prometheus
+
+  data-generator:
+    build:
+      context: ./data-generator
+      dockerfile: Dockerfile
+    container_name: data-generator
+    networks:
+      - cloud-network
+      - edge-network
+    environment:
+      - IOTDB_CLOUD_HOST=iotdb-cloud
+      - IOTDB_CLOUD_PORT=6667
+      - IOTDB_USER=root
+      - IOTDB_PASSWORD=root
+      - IOTDB_EDGE1_HOST=iotdb-edge-1
+      - IOTDB_EDGE1_PORT=6667
+      - IOTDB_EDGE2_HOST=iotdb-edge-2
+      - IOTDB_EDGE2_PORT=6667
+      - IOTDB_EDGE3_HOST=iotdb-edge-3
+      - IOTDB_EDGE3_PORT=6667
+      - IOTDB_EDGE4_HOST=iotdb-edge-4
+      - IOTDB_EDGE4_PORT=6667
+      - IOTDB_EDGE5_HOST=iotdb-edge-5
+      - IOTDB_EDGE5_PORT=6667
+      - IOTDB_EDGE6_HOST=iotdb-edge-6
+      - IOTDB_EDGE6_PORT=6667
+      - IOTDB_EDGE7_HOST=iotdb-edge-7
+      - IOTDB_EDGE7_PORT=6667
+      - IOTDB_EDGE8_HOST=iotdb-edge-8
+      - IOTDB_EDGE8_PORT=6667
+      - IOTDB_EDGE9_HOST=iotdb-edge-9
+      - IOTDB_EDGE9_PORT=6667
+      - IOTDB_EDGE10_HOST=iotdb-edge-10
+      - IOTDB_EDGE10_PORT=6667
+    ports:
+      - "8090:8090"
+    depends_on:
+      iotdb-cloud:
+        condition: service_healthy
+      iotdb-edge-1:
+        condition: service_healthy
+      iotdb-edge-2:
+        condition: service_healthy
+      iotdb-edge-3:
+        condition: service_healthy
+      iotdb-edge-4:
+        condition: service_healthy
+      iotdb-edge-5:
+        condition: service_healthy
+      iotdb-edge-6:
+        condition: service_healthy
+      iotdb-edge-7:
+        condition: service_healthy
+      iotdb-edge-8:
+        condition: service_healthy
+      iotdb-edge-9:
+        condition: service_healthy
+      iotdb-edge-10:
+        condition: service_healthy
+    restart: on-failure

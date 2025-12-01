@@ -1,0 +1,24 @@
+{
+  "version": "v1",
+  "min_compatible_version": "v1",
+  "description": "Single source of truth for feature names, types, defaults, scaling and order. Keep empty features to default to training feature order.",
+  "features": [
+    
+  ],
+  "scaling": {
+    "method": "none", 
+    "params": {}
+  },
+  "defaults": {
+    "numeric_default": 0.0,
+    "categorical_default": "unknown"
+  },
+  "rules": {
+    "reject_unknown": false,
+    "fill_missing": true
+  },
+  "flags": {
+    "active": [],
+    "observe_only": []
+  }
+}
